@@ -1,121 +1,82 @@
 package cm.ecrivo.app;
 
 import android.app.Activity;
-import com.getcapacitor.JSObject;
+
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.unity3d.ads.UnityAds;
+import com.unity3d.ads.UnityAdsShowOptions;
+import com.unity3d.ads.UnityAdsLoadOptions;
 import com.unity3d.ads.IUnityAdsInitializationListener;
 import com.unity3d.ads.IUnityAdsLoadListener;
 import com.unity3d.ads.IUnityAdsShowListener;
-import com.unity3d.ads.UnityAds;
-import com.unity3d.ads.UnityAdsShowOptions;
 
 @CapacitorPlugin(name = "UnityAds")
 public class UnityAdsPlugin extends Plugin {
-
-    private boolean isInitialized = false;
+    private static final String GAME_ID = "800451714";
+    private static final String REWARDED_PLACEMENT = "BP_Rewarded_Android";
+    private static final String INTERSTITIAL_PLACEMENT = "BP_Interstitial_Android";
 
     @PluginMethod
     public void initialize(PluginCall call) {
-        String gameId = call.getString("gameId", "");
-        boolean testMode = Boolean.TRUE.equals(call.getBoolean("testMode", false));
-
-        if (gameId.isEmpty()) {
-            call.reject("Missing gameId");
+        boolean testMode = call.getBoolean("testMode", true);
+        if (UnityAds.isInitialized()) {
+            call.resolve();
             return;
         }
-
-        if (isInitialized && UnityAds.isInitialized()) {
-            JSObject res = new JSObject();
-            res.put("initialized", true);
-            call.resolve(res);
-            return;
-        }
-
-        Activity act = getActivity();
-        if (act == null) {
-            call.reject("Activity unavailable");
-            return;
-        }
-
-        UnityAds.initialize(act.getApplicationContext(), gameId, testMode, new IUnityAdsInitializationListener() {
-            @Override
-            public void onInitializationComplete() {
-                isInitialized = true;
-                JSObject res = new JSObject();
-                res.put("initialized", true);
-                call.resolve(res);
-            }
-
-            @Override
-            public void onInitializationFailed(UnityAds.UnityAdsInitializationError error, String message) {
-                isInitialized = false;
-                call.reject("UnityAds init failed: " + error + " - " + message);
-            }
-        });
-    }
-
-    @PluginMethod
-    public void loadRewarded(PluginCall call) {
-        String placementId = call.getString("placementId", "BP_Rewarded_Android");
-        if (!UnityAds.isInitialized()) {
-            call.reject("UnityAds not initialized");
-            return;
-        }
-
-        UnityAds.load(placementId, new IUnityAdsLoadListener() {
-            @Override
-            public void onUnityAdsAdLoaded(String id) {
-                JSObject res = new JSObject();
-                res.put("loaded", true);
-                res.put("placementId", id);
-                call.resolve(res);
-            }
-
-            @Override
-            public void onUnityAdsFailedToLoad(String id, UnityAds.UnityAdsLoadError error, String message) {
-                call.reject("UnityAds load failed: " + error + " - " + message);
+        UnityAds.initialize(getContext(), GAME_ID, testMode, new IUnityAdsInitializationListener() {
+            @Override public void onInitializationComplete() { call.resolve(); }
+            @Override public void onInitializationFailed(UnityAds.UnityAdsInitializationError error, String message) {
+                call.reject("Unity Ads initialization failed: " + error + " - " + message);
             }
         });
     }
 
     @PluginMethod
     public void showRewarded(PluginCall call) {
-        String placementId = call.getString("placementId", "BP_Rewarded_Android");
-        Activity act = getActivity();
-        if (act == null) {
-            call.reject("Activity unavailable");
-            return;
-        }
+        show(call, call.getString("placementId", REWARDED_PLACEMENT), true);
+    }
+
+    @PluginMethod
+    public void showInterstitial(PluginCall call) {
+        show(call, call.getString("placementId", INTERSTITIAL_PLACEMENT), false);
+    }
+
+    private void show(PluginCall call, String placementId, boolean rewarded) {
         if (!UnityAds.isInitialized()) {
-            call.reject("UnityAds not initialized");
+            call.reject("Unity Ads is not initialized");
             return;
         }
-
-        act.runOnUiThread(() -> UnityAds.show(act, placementId, new UnityAdsShowOptions(), new IUnityAdsShowListener() {
-            @Override
-            public void onUnityAdsShowFailure(String id, UnityAds.UnityAdsShowError error, String message) {
-                call.reject("UnityAds show failed: " + error + " - " + message);
+        if (placementId == null || placementId.trim().isEmpty()) {
+            call.reject("Missing Unity Ads placement ID");
+            return;
+        }
+        UnityAds.load(placementId, new UnityAdsLoadOptions(), new IUnityAdsLoadListener() {
+            @Override public void onUnityAdsAdLoaded(String loadedPlacement) {
+                Activity activity = getActivity();
+                if (activity == null) {
+                    call.reject("No active Android activity");
+                    return;
+                }
+                activity.runOnUiThread(() -> UnityAds.show(activity, loadedPlacement, new UnityAdsShowOptions(), new IUnityAdsShowListener() {
+                    @Override public void onUnityAdsShowFailure(String id, UnityAds.UnityAdsShowError error, String message) {
+                        call.reject("Unity Ads show failed: " + error + " - " + message);
+                    }
+                    @Override public void onUnityAdsShowStart(String id) { }
+                    @Override public void onUnityAdsShowClick(String id) { }
+                    @Override public void onUnityAdsShowComplete(String id, UnityAds.UnityAdsShowCompletionState state) {
+                        com.getcapacitor.JSObject result = new com.getcapacitor.JSObject();
+                        result.put("completed", state == UnityAds.UnityAdsShowCompletionState.COMPLETED);
+                        result.put("rewarded", rewarded && state == UnityAds.UnityAdsShowCompletionState.COMPLETED);
+                        call.resolve(result);
+                    }
+                }));
             }
-
-            @Override
-            public void onUnityAdsShowStart(String id) {
+            @Override public void onUnityAdsFailedToLoad(String id, UnityAds.UnityAdsLoadError error, String message) {
+                call.reject("Unity Ads load failed: " + error + " - " + message);
             }
-
-            @Override
-            public void onUnityAdsShowClick(String id) {
-            }
-
-            @Override
-            public void onUnityAdsShowComplete(String id, UnityAds.UnityAdsShowCompletionState state) {
-                boolean rewarded = (state == UnityAds.UnityAdsShowCompletionState.COMPLETED);
-                JSObject res = new JSObject();
-                res.put("rewarded", rewarded);
-                res.put("state", state != null ? state.name() : "UNKNOWN");
-                call.resolve(res);
-            }
-        }));
+        });
     }
 }
