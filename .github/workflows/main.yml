@@ -1,0 +1,44 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Permet de lancer la compilation manuellement depuis GitHub
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Récupération du code du dépôt
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      # 2. Installation de Java (JDK 17 requis pour Android Gradle)
+      - name: Configuration de JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      # 3. Configuration du SDK Android
+      - name: Configuration du SDK Android
+        uses: android-actions/setup-android@v3
+
+      # 4. Attribution des droits d'exécution à Gradle
+      - name: Permissions Gradle
+        run: chmod +x gradlew
+
+      # 5. Compilation de l'APK (Debug)
+      - name: Compilation de l'APK
+        run: ./gradlew assembleDebug
+
+      # 6. Sauvegarde de l'APK généré pour téléchargement
+      - name: Upload de l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
