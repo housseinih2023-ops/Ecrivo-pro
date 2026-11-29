@@ -74,9 +74,70 @@ main{max-width:none;padding:0 8px 12px;overflow-x:auto}
 .plan{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0}
 .plan b{font-size:18px}
 @media print{header,.bar,.st{display:none}body{background:#fff}#ed{border:0;color:#000;background:none;min-height:0}.pb{height:0!important;break-after:page}}
+
+/* Écrivo — modern mobile polish */
+:root{--ac:#6558d9;--bg:#f3f5fa;--card:#fff;--tx:#182238;--mut:#68748a;--bd:#e2e6ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111827;--card:#1b2535;--tx:#edf1fa;--mut:#a5b0c3;--bd:#303c50;--ac:#a69cff}}
+:root[data-theme="dark"]{--bg:#111827;--card:#1b2535;--tx:#edf1fa;--mut:#a5b0c3;--bd:#303c50;--ac:#a69cff}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.005em;background:radial-gradient(ellipse at 8% 0%,rgba(101,88,217,.07),transparent 34%),var(--bg)}
+#top{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);box-shadow:0 4px 18px rgba(25,35,60,.04)}
+header{min-height:60px;padding:10px 14px;gap:8px}header h1{font-weight:800;letter-spacing:-.04em}
+button,select,input{border-radius:11px}button{font-weight:600;transition:transform .15s,border-color .15s}button:active{transform:scale(.97)}button.p{background:var(--ac);border-color:var(--ac)}
+.bar{gap:7px;padding:8px 12px;border-top:1px solid var(--bd)}.bar button,.bar select,.bar input{min-height:38px;box-shadow:0 1px 2px rgba(25,35,60,.04)}
+main{max-width:1120px!important;margin:0 auto!important;padding:18px 10px 94px!important}
+#ed{border:1px solid #e7e9ef!important;border-radius:6px!important;box-shadow:0 18px 45px rgba(28,39,68,.11),0 2px 8px rgba(28,39,68,.05)!important}
+.st{background:color-mix(in srgb,var(--card) 94%,transparent)!important;backdrop-filter:blur(14px);border-top:1px solid var(--bd)!important;box-shadow:0 -5px 22px rgba(25,35,60,.04);padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))!important}
+.st button{min-height:36px;border-radius:10px!important;font-weight:650}#pdf{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+dialog{border:1px solid var(--bd);border-radius:18px!important;padding:18px!important;box-shadow:0 24px 80px rgba(0,0,0,.22)}dialog::backdrop{background:rgba(12,18,32,.52);backdrop-filter:blur(3px)}.plan{border-radius:14px!important;padding:14px!important;background:var(--bg)}
+@media(max-width:640px){header{gap:6px;padding:8px 10px}header h1{font-size:17px}.bar{padding:7px 10px;gap:6px}.bar button,.bar select{min-height:36px;padding:6px 9px}main{padding:10px 8px 92px!important}#ed{padding:30px 22px!important;min-height:68vh}.st{gap:6px;padding-left:9px!important;padding-right:9px!important}.st button{font-size:11px!important;padding:6px 8px!important}}
+
+
+/* Écrivo — accueil mobile intégré */
+#homeDash{display:none;max-width:980px;margin:auto;min-height:100vh;padding:18px 14px calc(92px + env(safe-area-inset-bottom,0px));color:var(--tx)}
+body.home-active #homeDash{display:block}body.home-active #top,body.home-active main,body.home-active .st{display:none!important}
+#homeDash .hd-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 20px}
+#homeDash .hd-brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.5px}
+#homeDash .hd-logo{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6558d9,#9a82ff);color:#fff;box-shadow:0 7px 18px #7865df44}
+#homeDash .hd-pill{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 12px}
+#homeDash .hd-hero{position:relative;overflow:hidden;border-radius:22px;padding:23px 20px;margin-bottom:20px;background:linear-gradient(125deg,#29245d,#5b4bc4 58%,#9a82f4);color:#fff;box-shadow:0 14px 35px #5343ad30}
+#homeDash .hd-hero h2{font-size:clamp(25px,5vw,34px);line-height:1.15;margin:0 0 8px;letter-spacing:-.7px}
+#homeDash .hd-hero p{margin:0 0 17px;color:#eeebff;font-size:14px}
+#homeDash .hd-primary{border:0;border-radius:12px;background:#fff;color:#43358f;font-weight:800;padding:12px 16px}
+#homeDash .hd-search{display:flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:14px;background:var(--card);padding:0 14px;margin-bottom:18px}
+#homeDash .hd-search input{border:0;outline:0;background:transparent;width:100%;min-width:0;padding:13px 0;box-shadow:none}
+#homeDash .hd-section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 11px}
+#homeDash .hd-section h3{font-size:17px;margin:0}
+#homeDash .hd-link{border:0;background:transparent;color:var(--ac);font-size:13px;font-weight:750;padding:5px}
+#homeDash .hd-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#homeDash .hd-quick button{display:flex;align-items:center;gap:8px;text-align:left;padding:12px 9px;border:1px solid var(--bd);border-radius:14px;background:var(--card);min-width:0;font-weight:700;font-size:12px}
+#homeDash .hd-quick i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:#eeeaff;color:#5b4bc4;font-size:18px}
+#homeDash .hd-list{display:grid;gap:9px}
+#homeDash .hd-doc{display:flex;align-items:center;gap:11px;min-width:0;text-align:left;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);width:100%;color:var(--tx)}
+#homeDash .hd-docicon{display:grid;place-items:center;flex:none;width:40px;height:46px;border-radius:10px;background:#f0edff;color:#5b4bc4;font-size:20px}
+#homeDash .hd-doccopy{min-width:0;flex:1}#homeDash .hd-doccopy b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#homeDash .hd-doccopy small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+#homeDash .hd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#homeDash .hd-template{display:flex;flex-direction:column;gap:8px;text-align:left;padding:13px;border:1px solid var(--bd);border-radius:15px;background:var(--card);min-height:104px;color:var(--tx)}
+#homeDash .hd-template b{font-size:13px}#homeDash .hd-template small{color:var(--mut);font-size:11px}
+#homeDash .hd-empty{padding:22px 14px;text-align:center;border:1px dashed var(--bd);border-radius:15px;color:var(--mut);font-size:13px;background:var(--card)}
+#homeDash .hd-bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd)}
+#homeDash .hd-bottom button{border:0;background:transparent;border-radius:11px;padding:6px 2px;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+#homeDash .hd-bottom button span{font-size:19px;line-height:1.2}#homeDash .hd-bottom button.active{color:#6552cb;background:#f0edff;font-weight:800}
+#homeDash .hd-page-title{font-size:25px;margin:8px 0 5px}#homeDash .hd-subtitle{color:var(--mut);font-size:13px;margin:0 0 18px}
+#hdHomeBtn{font-size:20px;padding:5px 10px;border-radius:11px}
+@media(max-width:560px){#homeDash .hd-quick{gap:6px}#homeDash .hd-quick button{flex-direction:column;align-items:flex-start;padding:9px 7px;font-size:11px}#homeDash .hd-quick i{width:29px;height:29px}#homeDash .hd-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
-<body class="free">
+<body class="free home-active">
+<div id="homeDash" aria-label="Accueil Écrivo">
+ <div class="hd-head"><div class="hd-brand"><span class="hd-logo">✍</span><span>Écrivo</span></div><button class="hd-pill" id="hdTheme" type="button">☼ / ☾</button></div>
+ <section class="hd-hero"><h2>Vos idées méritent de beaux documents.</h2><p>Rédigez, organisez et retrouvez vos documents au même endroit.</p><button class="hd-primary" id="hdCreate" type="button">＋ Créer un document</button></section>
+ <div class="hd-search"><span>⌕</span><input id="hdSearch" type="search" placeholder="Rechercher un document ou un modèle…" autocomplete="off"></div>
+ <div id="hdContent"></div>
+ <nav class="hd-bottom" aria-label="Navigation principale"><button class="active" data-hdtab="home"><span>⌂</span>Accueil</button><button data-hdtab="docs"><span>▤</span>Documents</button><button data-hdtab="templates"><span>▧</span>Modèles</button><button data-hdtab="write"><span>✎</span>Écrire</button></nav>
+</div>
+
 <div id="top"><header>
 <h1>✍️ Écrivo</h1>
 <button id="tm" title="Modèles de documents">📑 Modèles</button><select id="tpl" aria-label="Modèle"><option value="">Modèle…</option><option value="rapport">Rapport de stage</option><option value="lettre">Lettre de motivation</option><option value="cv">CV</option><option value="expose">Exposé</option></select>
@@ -187,17 +248,32 @@ var SECRET='wLmWaJfu4aN8LAVgDBkjdxBfdbaFbCsnwaCY28fe',AL32='ABCDEFGHJKLMNPQRSTUV
 function devId(){var d=ls('ecrivo_dev');if(!d||d.length!=8){var a=new Uint8Array(8);crypto.getRandomValues(a);d=Array.from(a).map(function(x){return AL32[x&31]}).join('');ls('ecrivo_dev',d)}return d}
 function sig(dev,pl,dd){return crypto.subtle.importKey('raw',new TextEncoder().encode(SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']).then(function(k){return crypto.subtle.sign('HMAC',k,new TextEncoder().encode(dev+'|'+pl+'|'+dd))}).then(function(b){var u=new Uint8Array(b),o='';for(var i=0;i<7;i++)o+=AL32[u[i]&31];return o})}
 function chkNew(c){var N=Promise.resolve(null);if(c.length!=10)return N;var pl=c[0];if(pl!='J'&&pl!='M')return N;var dd=c.slice(1,3),a=AL32.indexOf(dd[0]),b=AL32.indexOf(dd[1]);if(a<0||b<0)return N;var day=a*32+b,today=Math.floor((Date.now()-EPOCH)/864e5);if(today-day>10||day-today>2)return Promise.resolve({err:'Ce code est trop ancien. Redemandez-en un.'});return sig(devId(),pl,dd).then(function(x){return x===c.slice(3)?{ms:pl=='J'?864e5:2592e6}:null})}
-var AD_UNIT='ca-app-pub-2975476357970858/5553318697',AD_TEST=false,adL=0,adRw=false,adCb=null,adI=null,adErr='';
+var UNITY_GAME_ID='800451714',UNITY_REWARDED_ID='BP_Rewarded_Android',UNITY_TEST_MODE=true,unityReady=false,adErr='';
 var WA_URL='https://wa.me/237672813044?text='+encodeURIComponent('Bonjour, je souhaite un accès Écrivo (100 FCFA/jour ou 500 FCFA/mois). Comment puis-je payer ?');
 function nat(){var C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform())}
 function plg(n){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins[n]}
 function adn(){try{var a=JSON.parse(ls('ecrivo_ads')||'null');return(a&&a.d==new Date().toDateString())?a.n:0}catch(e){return 0}}
 function adset(n){ls('ecrivo_ads',JSON.stringify({d:new Date().toDateString(),n:n}))}
 function grant(ms,src){var o=act(),b=Math.max(Date.now(),o?o.until:0);ls('ecrivo_act',JSON.stringify({until:b+ms,src:src||'code'}));ls('ecrivo_seen',String(Date.now()));apply()}
-function watchAd(m,btn,cb){var A=plg('UnityAds');if(!A){m.textContent='Pubs indisponibles pour le moment.';return}btn.disabled=true;m.textContent='Chargement de la pub…';adRw=false;
-adCb=function(){var done=adRw;adCb=null;btn.disabled=false;if(!done){if(m)m.textContent='Regardez la pub jusqu’au bout pour qu’elle compte.';return}var n=adn()+1;adset(n);if(n>=3){adset(0);grant(864e5,'ads');dg.close();toast('Accès complet débloqué pour 24 h ✓');if(cb)cb();return}var c=document.getElementById('adc');if(c)c.textContent='Pubs regardées : '+n+'/3';if(m)m.textContent='Bien ! Encore '+(3-n)+' pub(s).'};
-Promise.resolve(A.initialize({testMode:true})).then(function(){return A.showRewarded({placementId:'BP_Rewarded_Android'})}).then(function(r){adRw=!!(r&&r.rewarded);if(adCb)adCb()}).catch(function(e){adCb=null;btn.disabled=false;if(m)m.textContent='Pub indisponible pour le moment. Réessayez dans quelques minutes.'+(e&&e.message?' ('+String(e.message).slice(0,70)+')':'')})}
-
+function ensureUnityReady(){
+  var U=plg('UnityAds');
+  if(!U)return Promise.reject(new Error('UnityAds plugin missing'));
+  if(unityReady)return Promise.resolve(U);
+  return U.initialize({gameId:UNITY_GAME_ID,testMode:UNITY_TEST_MODE}).then(function(){unityReady=true;return U});
+}
+function watchAd(m,btn,cb){
+  var U=plg('UnityAds');
+  if(!U){m.textContent=L2('Pubs indisponibles pour le moment.','Ads are not available right now.');return}
+  btn.disabled=true;m.textContent=L2('Chargement de la pub…','Loading ad…');
+  ensureUnityReady().then(function(sdk){return sdk.showRewarded({placementId:UNITY_REWARDED_ID})}).then(function(res){
+    btn.disabled=false;
+    if(!res||!res.rewarded){m.textContent=L2('Regardez la pub jusqu’au bout pour qu’elle compte.','Watch the ad to the end for it to count.');return}
+    var n=adn()+1;adset(n);
+    if(n>=3){adset(0);grant(864e5,'ads');dg.close();toast(L2('Accès complet débloqué pour 24 h ✓','Full access unlocked for 24 h ✓'));if(cb)cb();return}
+    var c=document.getElementById('adc');if(c)c.textContent=L2('Pubs regardées : ','Ads watched: ')+n+'/3';
+    m.textContent=L2('Bien ! Encore '+(3-n)+' pub(s).','Nice! '+(3-n)+' more ad(s).');
+  }).catch(function(err){btn.disabled=false;adErr=(err&&err.message)?String(err.message).slice(0,60):'error';m.textContent=L2('Pub indisponible pour le moment. Réessayez dans quelques minutes.','Ad not available right now. Try again in a few minutes.')+' ('+adErr+')'});
+}
 function showGate(msg,cb){var na=nat(),pa=plg('UnityAds'),n=adn(),dv=devId(),wm=(LANG=='en'?'Hello, I would like access to Écrivo (100 FCFA/day or 500 FCFA/month). Device number: '+dv.slice(0,4)+'-'+dv.slice(4)+'. How can I pay?':'Bonjour, je souhaite un accès Écrivo (100 FCFA/jour ou 500 FCFA/mois). Numéro d’appareil : '+dv.slice(0,4)+'-'+dv.slice(4)+'. Comment puis-je payer ?'),wa=WA_BASE+encodeURIComponent(wm);
 dc.innerHTML='<h3 style="margin:0 0 6px">💾 Enregistrer vos documents</h3><p style="margin:0 0 8px">'+(msg||'Écrire est gratuit. Pour enregistrer en Word, PDF, texte ou page web, choisissez une option :')+'</p>'
 +'<div class="plan"><b>A · Gratuit pour 1 jour</b><br>Regardez 3 courtes pubs : accès complet pendant 24 h.<br><span id="adc">Pubs regardées : '+n+'/3</span>'+(na&&pa?'<br><button class="p" id="adb" style="width:100%;margin-top:6px">▶ Regarder une pub</button>':'<br><i style="color:var(--mut)">'+(na?'Pubs indisponibles pour le moment.':'Disponible dans l’application Android.')+'</i>')+'<p id="adm" style="margin:6px 0 0;min-height:1.2em;color:var(--mut)"></p></div>'
@@ -502,6 +578,50 @@ var _vp=viewPdf;viewPdf=function(f){_vp(f);setTimeout(function(){var pt=document
 function hx(c){if(/^rgba\(.*,\s*0\)$/.test(c||''))return'';var a=(c||'').match(/\d+/g);if(!a||a.length<3)return'';return a.slice(0,3).map(function(v){return('0'+(+v).toString(16)).slice(-2)}).join('').toUpperCase()}
 function rn(n,f,rt){if(n.nodeType==3){if(!n.textContent)return'';var s=f.s||22,ff=f.ff||'Calibri';return'<w:r><w:rPr><w:rFonts w:ascii="'+ff+'" w:hAnsi="'+ff+'" w:cs="'+(f.ff||'Arial')+'"/>'+(f.b?'<w:b/><w:bCs/>':'')+(f.i?'<w:i/><w:iCs/>':'')+(f.k?'<w:strike/>':'')+(f.c?'<w:color w:val="'+f.c+'"/>':'')+'<w:sz w:val="'+s+'"/><w:szCs w:val="'+s+'"/>'+(f.u?'<w:u w:val="single"/>':'')+(f.h?'<w:shd w:val="clear" w:color="auto" w:fill="'+f.h+'"/>':'')+(f.v?'<w:vertAlign w:val="'+f.v+'"/>':'')+(rt?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+esc(n.textContent)+'</w:t></w:r>'}if(n.nodeType!=1)return'';var t=n.tagName;if(t=='BR')return'<w:r><w:br/></w:r>';if(t=='IMG')return dimg(n);var st=n.style||{},g={};for(var k in f)g[k]=f[k];if(t=='B'||t=='STRONG')g.b=1;if(t=='I'||t=='EM')g.i=1;if(t=='U')g.u=1;if(t=='S'||t=='STRIKE')g.k=1;if(t=='SUB')g.v='subscript';if(t=='SUP')g.v='superscript';var td=st.textDecorationLine||st.textDecoration||'';if(/underline/.test(td))g.u=1;if(/line-through/.test(td))g.k=1;if(st.color)g.c=hx(st.color)||g.c;if(t=='FONT'&&n.getAttribute('color'))g.c=n.getAttribute('color').replace('#','').toUpperCase();if(st.backgroundColor)g.h=hx(st.backgroundColor)||g.h;var ff2=st.fontFamily||(t=='FONT'?n.getAttribute('face'):'');if(ff2)g.ff=ff2.split(',')[0].replace(/["']/g,'').trim();if(st.fontSize&&/px$/.test(st.fontSize))g.s=Math.round(parseFloat(st.fontSize)*1.5);if(st.fontWeight=='bold'||+st.fontWeight>=600)g.b=1;if(st.fontStyle=='italic')g.i=1;var o='';n.childNodes.forEach(function(c){o+=rn(c,g,rt)});return o}
 function pa(el,f,pre,only){var cs=getComputedStyle(el),rt=cs.direction=='rtl',lnv=Math.round((parseFloat(el.style&&el.style.lineHeight)||parseFloat(el.parentNode&&el.parentNode.style&&el.parentNode.style.lineHeight)||1.08)*240),mt=(el.tagName=='H1')?240:(el.tagName=='H2')?40:0,mb=/^(H1|H2)$/.test(el.tagName)?0:(el.tagName=='LI'&&el.nextElementSibling)?0:160,ta=cs.textAlign,j=ta=='center'?'center':ta=='justify'?'both':ta=='right'?(rt?'left':'right'):ta=='left'?(rt?'right':'left'):'',o='<w:p><w:pPr>'+(rt?'<w:bidi/>':'')+'<w:spacing w:before="'+mt+'" w:after="'+mb+'" w:line="'+lnv+'" w:lineRule="auto"/>'+(pre?'<w:ind w:left="360"/>':'')+(j?'<w:jc w:val="'+j+'"/>':'')+'</w:pPr>';if(pre)o+=rn(document.createTextNode(pre),f,rt);Array.from(only?[only]:el.childNodes).forEach(function(c){o+=rn(c,f,rt)});return o+'</w:p>'}
+
+/* Tableau de bord d’accueil — connecté aux documents et modèles existants */
+(function(){
+ var dash=document.getElementById('homeDash'),content=document.getElementById('hdContent'),search=document.getElementById('hdSearch'),tab='home';if(!dash||!content)return;
+ function escT(v){return esc(String(v==null?'':v))}
+ function docs(){return didx().slice().sort(function(a,b){return (b.u||0)-(a.u||0)})}
+ function dateT(v){try{return new Date(v||Date.now()).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+ function iconT(t){t=(t||'').toLowerCase();return /cv|curriculum/.test(t)?'👤':/rapport|stage/.test(t)?'📘':/lettre|candidature/.test(t)?'✉️':/cours|exposé|memoire|mémoire/.test(t)?'🎓':'📄'}
+ function docCard(d){return '<button type="button" class="hd-doc" data-open-doc="'+escT(d.id)+'"><span class="hd-docicon">'+iconT(d.t)+'</span><span class="hd-doccopy"><b>'+escT(d.t||L2('Sans titre','Untitled'))+'</b><small>'+escT(dateT(d.u))+'</small></span><span>›</span></button>'}
+ function templates(q){return (TPLS||[]).filter(function(t){var n=t.n&&t.n[LANG=='en'?'en':'fr']||'';return !q||n.toLowerCase().indexOf(q.toLowerCase())>=0})}
+ function templateCard(t){return '<button type="button" class="hd-template" data-template="'+escT(t.id)+'"><span style="font-size:22px">'+(t.c==='school'?'🎓':t.c==='work'?'💼':'📋')+'</span><b>'+escT(t.n[LANG=='en'?'en':'fr']||t.id)+'</b><small>'+L2('Créer à partir de ce modèle','Start with this template')+' →</small></button>'}
+ function setTab(t){tab=t;dash.querySelectorAll('[data-hdtab]').forEach(function(b){b.classList.toggle('active',b.dataset.hdtab===t)});render()}
+ function render(){var q=(search.value||'').trim(),ds=docs(),out='';
+  if(tab==='home'){
+   out+='<div class="hd-section"><h3>'+L2('Accès rapide','Quick actions')+'</h3></div><div class="hd-quick"><button data-action="new"><i>＋</i>'+L2('Document vierge','Blank document')+'</button><button data-action="open"><i>↥</i>'+L2('Importer un fichier','Import a file')+'</button><button data-hdtab="templates"><i>▧</i>'+L2('Choisir un modèle','Choose a template')+'</button></div>';
+   var recent=ds.filter(function(d){return !q||(d.t||'').toLowerCase().includes(q.toLowerCase())}).slice(0,4);
+   out+='<div class="hd-section"><h3>'+L2('Documents récents','Recent documents')+'</h3><button class="hd-link" data-hdtab="docs">'+L2('Tout voir','See all')+' →</button></div>';
+   out+=recent.length?'<div class="hd-list">'+recent.map(docCard).join('')+'</div>':'<div class="hd-empty">'+L2('Aucun document trouvé. Créez votre premier document pour commencer.','No documents found. Create your first document to get started.')+'</div>';
+   out+='<div class="hd-section"><h3>'+L2('Modèles populaires','Popular templates')+'</h3><button class="hd-link" data-hdtab="templates">'+L2('Voir les modèles','Browse templates')+' →</button></div><div class="hd-grid">'+templates(q).slice(0,4).map(templateCard).join('')+'</div>';
+  }else if(tab==='docs'){
+   out+='<h2 class="hd-page-title">'+L2('Mes documents','My documents')+'</h2><p class="hd-subtitle">'+L2('Retrouvez vos textes enregistrés sur cet appareil.','Your documents saved on this device.')+'</p>';
+   var list=ds.filter(function(d){return !q||(d.t||'').toLowerCase().includes(q.toLowerCase())});out+=list.length?'<div class="hd-list">'+list.map(docCard).join('')+'</div>':'<div class="hd-empty">'+L2('Aucun résultat. Essayez un autre mot-clé.','No results. Try another search term.')+'</div>';
+   out+='<div style="margin-top:14px"><button class="hd-primary" data-action="new">＋ '+L2('Nouveau document','New document')+'</button></div>';
+  }else if(tab==='templates'){
+   out+='<h2 class="hd-page-title">'+L2('Modèles de documents','Document templates')+'</h2><p class="hd-subtitle">'+L2('Choisissez une base et personnalisez-la dans l’éditeur.','Choose a starting point and customise it in the editor.')+'</p>';
+   var ts=templates(q);out+=ts.length?'<div class="hd-grid">'+ts.map(templateCard).join('')+'</div>':'<div class="hd-empty">'+L2('Aucun modèle ne correspond à votre recherche.','No template matches your search.')+'</div>';
+  }else{
+   out+='<h2 class="hd-page-title">'+L2('Prêt à écrire ?','Ready to write?')+'</h2><p class="hd-subtitle">'+L2('Ouvrez un document existant ou commencez une nouvelle page.','Open an existing document or start a fresh page.')+'</p><div class="hd-quick"><button data-action="new"><i>＋</i>'+L2('Page vierge','Blank page')+'</button><button data-action="open"><i>↥</i>'+L2('Importer','Import')+'</button><button data-action="current"><i>✎</i>'+L2('Continuer','Continue')+'</button></div><div class="hd-section"><h3>'+L2('Reprendre un document','Continue a document')+'</h3></div><div class="hd-list">'+ds.slice(0,3).map(docCard).join('')+'</div>';
+  }
+  content.innerHTML=out;
+  content.querySelectorAll('[data-hdtab]').forEach(function(b){b.onclick=function(){setTab(b.dataset.hdtab)}});
+  content.querySelectorAll('[data-open-doc]').forEach(function(b){b.onclick=function(){docSwitch(b.dataset.openDoc);showEditor()}});
+  content.querySelectorAll('[data-template]').forEach(function(b){b.onclick=function(){docNew();showEditor();tplPick(b.dataset.template)}});
+  content.querySelectorAll('[data-action]').forEach(function(b){b.onclick=function(){var a=b.dataset.action;if(a==='new'){docNew();showEditor()}else if(a==='open'){showEditor();document.getElementById('op').click()}else if(a==='current')showEditor()}});
+ }
+ function showEditor(){document.body.classList.remove('home-active');window.scrollTo(0,0)}
+ function showHome(){save();document.body.classList.add('home-active');search.value='';setTab('home');window.scrollTo(0,0)}
+ document.getElementById('hdCreate').onclick=function(){docNew();showEditor()};
+ document.getElementById('hdTheme').onclick=function(){var b=document.getElementById('th');if(b)b.click()};
+ dash.querySelectorAll('[data-hdtab]').forEach(function(b){b.onclick=function(){setTab(b.dataset.hdtab)}});search.addEventListener('input',render);
+ var h=document.querySelector('#top header');if(h&&!document.getElementById('hdHomeBtn')){var b=document.createElement('button');b.id='hdHomeBtn';b.type='button';b.textContent='⌂';b.title=L2('Accueil','Home');b.setAttribute('aria-label',b.title);b.onclick=showHome;h.insertBefore(b,h.firstChild)}
+ window.addEventListener('pageshow',render);render();
+})();
+
 </script>
 </body>
 </html>
